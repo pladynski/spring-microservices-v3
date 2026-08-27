@@ -434,3 +434,19 @@ PROD -> PROD1
 in28Minutes is creating amazing solutions for you to learn Spring Boot, Full Stack and the Cloud - Docker, Kubernetes, AWS, React, Angular etc. - [Check out all our courses here](https://github.com/in28minutes/learn)
 
 ![in28MinutesLearningRoadmap-July2019.png](https://github.com/in28minutes/in28Minutes-Course-Roadmap/raw/master/in28MinutesLearningRoadmap-July2019.png)
+
+
+## Graftcode (currency-exchange + currency-conversion)
+
+Minimal conversion of `03.microservices/` Currency Exchange + Currency Conversion.
+
+- Exchange node: `gg` on **19480**. `CurrencyExchangeFacade` wraps the original JPA `CurrencyExchange` lookup (`data.sql` seed USD/EUR/AUD to INR) in **that** process. Controller + `CurrencyExchangeRepository` unchanged.
+- Conversion: `CurrencyExchangeProxy` keeps its name and `CurrencyConversionController` call sites; internals call the remote graft (`currency.exchange.graft.host`, default `ws://localhost:19480/ws`). No exchange DB in the conversion process.
+
+```
+scripts/start-graft-nodes.sh
+scripts/smoke-graft-min.sh
+```
+
+`.cursor` / `.graftcode` binaries and `target/` are gitignored.
+
